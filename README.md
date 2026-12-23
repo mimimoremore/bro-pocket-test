@@ -33,3 +33,9 @@ Finish the next minigame to unlock both INDOMIE and EGG once. Open the Hidden Gi
 | EGG | $8 | +12 | +6 | +0 |
 
 Existing food mood/health/fullness rules still apply. Indomie is high-fat (existing high-fat foods add30); Egg is a healthy food. This guaranteed unlock is for TEST preview only. Existing collectible rolls, costs and foods are unchanged.
+
+## Artwork and refresh
+
+Indomie uses a white Mi goreng packet illustration; Egg is a boiled egg. Food balance is unchanged.
+
+Save-and-refresh is available below the device. Active games, pending gifts, setup, restore and storage/save failures block refresh. No save data is cleared. Version checks run at startup, when returning to the page and every five minutes while visible, prompting only; updates never reload the game automatically. CSS/JS/WASM use build-versioned URLs. Existing old pages need reopening once to receive this feature.

@@ -53,7 +53,11 @@
       }
       warning.textContent = "瀏覽器未能讀寫遊戲存檔，進度可能無法保留。請允許網站儲存資料並確認儲存空間充足；暫時唔好關閉遊戲。";
     },
-    locateFile: (path) => new URL(path, document.baseURI).href,
+    locateFile: (path) => {
+      const url = new URL(path, document.baseURI);
+      url.searchParams.set("v", document.querySelector('meta[name="pocket-build"]').content);
+      return url.href;
+    },
     print: (...args) => console.log(...args),
     printErr: (...args) => console.warn(...args),
     onAbort: () => fail("遊戲暫時未能啟動，請重新整理再試。"),
