@@ -85,8 +85,8 @@
   });
   updateButtons();
 
-  exportButton.addEventListener("click", () => {
-    if (!ready || busy || window.Module.restoringSave) return;
+  function downloadBackup() {
+    if (!ready || busy || window.Module.restoringSave) throw new Error("備份暫時未準備好。");
     busy = true;
     updateButtons();
     let url;
@@ -111,8 +111,10 @@
       document.body.append(link);
       link.click();
       say("已請求下載 JSON 存檔；請確認檔案已儲存，並妥善保管。");
+      return true;
     } catch (error) {
       storageFailure(`未能匯出存檔。${error instanceof Error ? error.message : ""}`);
+      throw error;
     } finally {
       link?.remove();
       // Give the browser time to start consuming the download URL.
@@ -120,6 +122,12 @@
       busy = false;
       updateButtons();
     }
+  }
+  // Both entry points use the same validated, TEST-only exporter.
+  window.pocketDownloadBackup = downloadBackup;
+  window.pocketBackupBusy = () => busy;
+  exportButton.addEventListener("click", () => {
+    try { downloadBackup(); } catch (_) { /* Exporter already explains failure. */ }
   });
 
   importButton.addEventListener("click", () => {
