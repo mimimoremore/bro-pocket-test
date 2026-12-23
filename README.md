@@ -2,7 +2,7 @@
 
 Independent test deployment: https://mimimoremore.github.io/bro-pocket-test/
 
-- Built from an isolated snapshot of the current Watch_IO working source. This TEST release applies Mood A only; production is unchanged.
+- Built from an isolated snapshot of the current Watch_IO working source. This TEST release applies Mood A and the two Hidden Gift foods below; production is unchanged.
 - Storage: `watchio-test:nvs:*`, device identity: `watchio-test:device-id`.
 - Backups use `watchio-test-save`; production backups are intentionally rejected.
 - No automatic production save import, synchronization, or production deployment.
@@ -22,3 +22,14 @@ Production deployment is separate and must never be used as the push destination
 - Night 22:00–07:00 in the browser's local timezone and Nap pause both natural decline clocks, preserving fractions with no catchup. Protection still expires in real time.
 - Hunger, fatigue, petting rewards, birthday exemptions and other costs/rewards are unchanged.
 - Existing TEST saves keep their pet. Legacy passive-decay fraction is scaled to the new interval; the old two-hour grace is retired. New timers are persisted across reloads.
+
+## Hidden Gift foods — TEST preview
+
+Finish the next minigame to unlock both INDOMIE and EGG once. Open the Hidden Gift cards, then buy in Shop → Food; no free food inventory is granted. Unlocks persist in the existing collection save and old food inventory is preserved.
+
+| Food | Price | Hunger | Base happiness | Fat load |
+| --- | ---: | ---: | ---: | ---: |
+| INDOMIE | $14 | +28 | +14 | +40 |
+| EGG | $8 | +12 | +6 | +0 |
+
+Existing food mood/health/fullness rules still apply. Indomie is high-fat (existing high-fat foods add30); Egg is a healthy food. This guaranteed unlock is for TEST preview only. Existing collectible rolls, costs and foods are unchanged.
