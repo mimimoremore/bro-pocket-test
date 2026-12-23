@@ -38,4 +38,6 @@ Existing food mood/health/fullness rules still apply. Indomie is high-fat (exist
 
 Indomie uses a white Mi goreng packet illustration; Egg is a boiled egg. Food balance is unchanged.
 
+Shake Milk rounds now last 12 seconds (previously 10) in TEST. The rare gift still requires 5 cups, with the existing inventory cap; shake mechanics, coin rewards and other games are unchanged.
+
 Save-and-refresh is available below the device. Active games, pending gifts, setup, restore and storage/save failures block refresh. No save data is cleared. Version checks run at startup, when returning to the page and every five minutes while visible, prompting only; updates never reload the game automatically. CSS/JS/WASM use build-versioned URLs. Existing old pages need reopening once to receive this feature.
