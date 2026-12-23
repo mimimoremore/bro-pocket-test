@@ -2,6 +2,7 @@
   "use strict";
   const button = document.getElementById("refresh-page");
   const status = document.getElementById("refresh-status");
+  const notice = document.getElementById("refresh-notice");
   const version = document.querySelector('meta[name="pocket-build"]').content;
   let busy = false, checking = false, lastCheck = -Infinity, available = false;
   async function check() {
@@ -20,6 +21,7 @@
         throw new Error("Invalid version");
       if (data.version !== version) {
         available = true;
+        if (notice) notice.textContent = " · 有新版本";
         status.textContent = "有新版本！完成遊戲及開完禮物後，按重新整理更新。";
         button.textContent = "儲存並更新版本 ↻";
       } else if (!available && !busy) {
