@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eeeae1" />
+    <meta
+      name="description"
+      content="Bro Pocket TEST：獨立測試版，進度不與正式版同步。"
+    />
+    <title>AH BRO TEST</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_HK" />
+    <meta property="og:title" content="AH BRO TEST" />
+    <meta property="og:description" content="獨立測試版，進度不與正式版同步" />
+    <meta property="og:url" content="https://mimimoremore.github.io/bro-pocket-test/" />
+    <meta property="og:image" content="https://mimimoremore.github.io/bro-pocket-test/share-christmas.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AH BRO TEST 測試版" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AH BRO TEST" />
+    <meta name="twitter:description" content="獨立測試版，進度不與正式版同步" />
+    <meta name="twitter:image" content="https://mimimoremore.github.io/bro-pocket-test/share-christmas.png" />
+    <meta name="twitter:image:alt" content="AH BRO TEST 測試版" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./shell.js"></script>
+    <script defer src="./backup.js"></script>
+    <script
+      defer
+      src="./watch.js"
+      onerror="window.pocketLoadError && window.pocketLoadError()"
+    ></script>
+  </head>
+  <body>
+    <main class="playground" aria-label="掌上寵物遊戲機">
+      <section class="console-area" aria-label="掌上寵物遊戲機">
+        <div class="handheld" id="handheld">
+          <div class="screen-bezel">
+            <div class="bezel-top">
+              <span class="power-led" id="power-led" aria-label="電源"></span>
+              <strong style="color:#a12222;font-size:11px">TEST · BASELINE 1</strong>
+            </div>
+            <div class="display">
+              <canvas
+                id="screen"
+                width="240"
+                height="280"
+                tabindex="0"
+                aria-label="寵物遊戲觸控螢幕，支援點按及滑動。亦可使用下方按鈕及鍵盤。"
+              ></canvas>
+              <button class="lock-screen" id="lock-screen" aria-label="喚醒並解鎖畫面" disabled>
+                <time id="lock-time"></time>
+                <span>點一下喚醒</span>
+              </button>
+              <div
+                class="boot-screen"
+                id="boot-screen"
+                role="status"
+                aria-live="polite"
+              >
+                <img class="boot-icon" src="./bear.svg" alt="" width="64" height="64" />
+                <span id="boot-message">載入中</span
+                ><span class="boot-progress" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="dpad" role="group" aria-label="方向控制">
+              <span class="dpad-base" aria-hidden="true"></span>
+              <button
+                class="direction up"
+                data-button="3"
+                aria-label="向上，方向鍵上"
+                title="向上 ↑"
+                disabled
+              >
+                <span>▲</span>
+              </button>
+              <button
+                class="direction left"
+                data-button="5"
+                aria-label="向左，方向鍵左"
+                title="向左 ←"
+                disabled
+              >
+                <span>◀</span>
+              </button>
+              <span class="dpad-center" aria-hidden="true"></span>
+              <button
+                class="direction right"
+                data-button="6"
+                aria-label="向右，方向鍵右"
+                title="向右 →"
+                disabled
+              >
+                <span>▶</span>
+              </button>
+              <button
+                class="direction down"
+                data-button="4"
+                aria-label="向下，方向鍵下"
+                title="向下 ↓"
+                disabled
+              >
+                <span>▼</span>
+              </button>
+            </div>
+            <div class="action-buttons">
+              <div class="action-key key-b">
+                <button
+                  data-button="1"
+                  aria-label="B 返回，Escape 或 Z 鍵"
+                  title="返回 · Esc / Z"
+                  disabled
+                >
+                  B</button
+                ><span>BACK</span>
+              </div>
+              <div class="action-key key-a">
+                <button
+                  data-button="2"
+                  aria-label="A 確認，Enter 或 X 鍵"
+                  title="確認 · Enter / X"
+                  disabled
+                >
+                  A</button
+                ><span>OKAY</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lower-controls">
+            <div class="utility-buttons">
+              <div><button id="lock" aria-label="鎖定畫面" title="鎖定畫面" disabled></button><span>LOCK</span></div>
+              <div>
+                <button
+                  data-button="7"
+                  aria-label="選單，M 鍵"
+                  title="選單 · M"
+                  disabled
+                ></button
+                ><span>MENU</span>
+              </div>
+              <div>
+                <button
+                  data-button="0"
+                  aria-label="主頁，H 鍵"
+                  title="主頁 · H"
+                  disabled
+                ></button
+                ><span>HOME</span>
+              </div>
+            </div>
+            <button
+              class="shake-button"
+              id="shake"
+              aria-label="Shake Pro 專用：按住搖動，空白鍵或 S 鍵"
+              title="只限 Shake Pro 小遊戲 · 按住 Space / S"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="m9 4 8 2-4 15-8-2L9 4Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                />
+                <path
+                  d="m4 5-2 3 1 3m17 2 2 3-2 3"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                /></svg
+              ><span>SHAKE</span>
+            </button>
+            <div class="speaker" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+        <p style="text-align:center;color:#a12222;font-weight:700">TEST 測試版 · 進度不與正式版同步</p>
+        <details class="save-tools">
+          <summary>TEST 測試存檔 / 備份</summary>
+          <p>只接受測試版備份，唔會匯入或覆蓋正式存檔。進度只儲喺呢個瀏覽器；無痕模式關閉後可能清除。</p>
+          <div><button id="export-save" disabled>下載備份</button> <button id="import-save" disabled>還原存檔</button></div>
+          <input id="save-file" type="file" accept=".json,application/json" hidden />
+          <p id="backup-status" role="status" aria-live="polite"></p>
+        </details>
+      </section>
+    </main>
+
+  </body>
+</html>
