@@ -44,9 +44,25 @@
     busy = true;
     button.disabled = true;
     try {
-      if (game.storageErrorCount) throw new Error("Storage unavailable");
+      if (!window.confirm("更新前建議先下載存檔備份（Backup），並關閉其他遊戲分頁／主畫面 App。\n確定儲存並重新整理？")) {
+        status.textContent = "已取消重新整理。你可以先下載存檔備份，再按 Refresh 更新。";
+        busy = false;
+        button.disabled = false;
+        return;
+      }
+      // A native dialog may remain open while runtime/restore state changes.
+      // Recheck after confirmation; cancellation never checkpoints or navigates.
+      if (game.restoringSave || !game._refreshReady?.()) {
+        status.textContent = "請先完成設定／目前遊戲、動畫及開完禮物，再重新整理。";
+        busy = false;
+        button.disabled = false;
+        return;
+      }
+      if (!Number.isSafeInteger(game.storageErrorCount) || game.storageErrorCount !== 0)
+        throw new Error("Storage unavailable");
       game._checkpoint();
-      if (game.storageErrorCount) throw new Error("Save failed");
+      if (!Number.isSafeInteger(game.storageErrorCount) || game.storageErrorCount !== 0)
+        throw new Error("Save failed");
       status.textContent = "已儲存，正在重新整理…";
       const url = new URL(window.location.href);
       url.searchParams.set("refresh", Date.now());
