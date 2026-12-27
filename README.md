@@ -12,6 +12,12 @@ Independent test deployment: https://mimimoremore.github.io/bro-pocket-test/
 
 Production deployment is separate and must never be used as the push destination for this repo.
 
+## JERSEY #6 · 試穿預覽
+
+左邊係原版 #12，右邊係新版 #6。每組由左至右係大、中、細（92、52、36 px），上半係人仔，下半係熊仔。畫面由 TEST 遊戲實際繪製，放大兩倍方便比較像素。
+
+![JERSEY #12 與 #6：商店圖示及五種身形試穿對照](jersey-comparison.png)
+
 ## Mood A (2026-12-23)
 
 - Passive happiness: -1 per 8 awake/unprotected minutes, all stages/species; no sickness acceleration.
